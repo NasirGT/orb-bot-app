@@ -1,136 +1,138 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="gunmetal">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#08090a">
 <meta name="apple-mobile-web-app-title" content="ORB Bot">
+<meta name="theme-color" content="#0e1013">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
 <title>ORB Bot</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: AtlasCut - dark, cinematic, molten. A pager forged from cracked stone.
-   IDEA: the AtlasCut globe: black rock, lava cracks, one glowing slash through it
-   PICTURE: the status core + P&L plate, each cut by the molten slash
-   COLOUR and TYPE: black #08090a, molten #ff5a1f -> #e0241b, silver metal text; Chakra Petch + Barlow
+/* VOICE: a private trading desk pager - solid, dark, confident
+   IDEA: an instrument panel: one gauge light, one number, a logbook
+   PICTURE: the status light + the P&L figure
+   COLOUR and TYPE: six "looks" below, each a dark ground + one metal accent; Oswald + Barlow
    LAYOUT: one phone column - status, P&L, today's trades, alert history
 
    ===== EASY THINGS TO CUSTOMIZE =====
-   Colours: change the --variables just below.
-   Wording / timing: change CONFIG at the top of the <script> at the bottom. */
-:root{color-scheme:dark;
-  --bg:#08090a; --plate:#111214; --plate2:#0c0d0e; --ink:#e9eaec; --muted:#8d9198; --line:#24262a;
-  --molten:#ff5a1f; --lava:#e0241b; --ember:#ffb347;
-  --ok:#3ddc84; --wait:#ffb347; --bad:#ff3b2f; --off:#5d6168;
-  --win:#3ddc84; --loss:#ff5a4f;
-  --cut:14px}
+   Looks: each [data-look=...] block below is one theme - change its colours or add your own
+   (then add it to LOOKS in the script). Timing / wording: CONFIG at the top of the script. */
+:root{color-scheme:dark;--ok:#3ddc84;--wait:#f2b441;--bad:#ff4b3e;--off:#5d6168;--win:#4fd88f;--loss:#ff6b5f}
+[data-look=gunmetal]{--bg:#0e1013;--plate:#181b20;--plate2:#121418;--ink:#eceae4;--muted:#9097a0;--line:#272b32;--a1:#8a6a2a;--a2:#c9a24a;--a3:#f0d488;--on-a:#15110a}
+[data-look=steel]{--bg:#070d18;--plate:#0f1b2e;--plate2:#0a1424;--ink:#e8eef7;--muted:#8da0b8;--line:#1d2b42;--a1:#2d5d99;--a2:#5b8fd0;--a3:#c9dcf2;--on-a:#ffffff}
+[data-look=forest]{--bg:#08110d;--plate:#11221b;--plate2:#0c1813;--ink:#ebe7da;--muted:#93a297;--line:#1e3128;--a1:#7a5a24;--a2:#b8893a;--a3:#e2c27a;--on-a:#120d05}
+[data-look=oxblood]{--bg:#120709;--plate:#200e12;--plate2:#170a0d;--ink:#efe6d8;--muted:#a8958f;--line:#35191e;--a1:#6e1019;--a2:#a8283a;--a3:#e8d6bc;--on-a:#ffffff}
+[data-look=carbon]{--bg:#07080b;--plate:#11141a;--plate2:#0b0d11;--ink:#eef2f7;--muted:#8b93a1;--line:#1e232c;--a1:#1458c8;--a2:#2f8cff;--a3:#9cc8ff;--on-a:#ffffff}
+[data-look=desert]{--bg:#12110c;--plate:#1e1c15;--plate2:#17150f;--ink:#efe8d8;--muted:#a29a86;--line:#2f2c21;--a1:#7d6a45;--a2:#c2a878;--a3:#e8d8b0;--on-a:#15120a}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,sans-serif;overflow-x:clip;min-height:100vh;
-  background:
-    radial-gradient(120% 60% at 85% -10%,rgba(255,90,31,.20),transparent 60%),
-    radial-gradient(90% 50% at -10% 110%,rgba(224,36,27,.16),transparent 60%),
-    var(--bg);
+  background:radial-gradient(110% 55% at 90% -10%,color-mix(in srgb,var(--a2) 16%,transparent),transparent 62%),var(--bg);
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 main{max-width:560px;margin:0 auto;padding:16px 18px 40px}
+h1,h2,.st-title,.big,.amt,.chip,.btn,label{font-family:Oswald,Barlow,sans-serif}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
 .brand{display:flex;align-items:center;gap:12px}
-.brand img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px #1b1c1f,0 0 18px rgba(255,90,31,.45)}
-h1,h2,.st-title,.big,.filters button,.btn,.settings label{font-family:"Chakra Petch",Barlow,sans-serif}
-h1{font-size:34px;line-height:1.05;margin:0;font-weight:700;letter-spacing:.5px}
-.metal{background:linear-gradient(180deg,#fff 0%,#d6d8db 42%,#8a8e94 52%,#c9ccd0 70%,#f2f3f4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:20px;margin:30px 0 10px;font-weight:700;display:flex;align-items:center;gap:10px}
-h2::before{content:"";width:18px;height:3px;background:linear-gradient(90deg,var(--lava),var(--ember));transform:skewX(-35deg);box-shadow:0 0 10px rgba(255,90,31,.7)}
+.mark{width:40px;height:40px;flex:none}
+h1{font-size:32px;line-height:1.05;margin:0;font-weight:600;letter-spacing:.3px}
+h2{font-size:20px;margin:30px 0 10px;font-weight:500;color:var(--a3)}
 button{font:inherit;color:inherit;cursor:pointer}
-.cut{clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
-.forged{background:linear-gradient(160deg,var(--plate),var(--plate2)) padding-box,
-  linear-gradient(135deg,var(--molten),#3a1810 35%,#26272b 60%,#4a2015) border-box;border:1px solid transparent}
-.icon-btn{--cut:9px;width:44px;height:44px;display:grid;place-items:center;color:#c9ccd0;border:0;background:#141518;
-  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
-.icon-btn[aria-expanded=true]{color:var(--ember)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--a3);outline-offset:3px}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--plate);display:grid;place-items:center;color:var(--muted)}
+.icon-btn[aria-expanded=true]{color:var(--a3);border-color:var(--a1)}
 .icon-btn svg{width:22px;height:22px}
-button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
-.slash{position:relative;overflow:hidden}
-.slash::after{content:"";position:absolute;width:3px;height:240%;top:-70%;right:18%;transform:rotate(38deg);pointer-events:none;
-  background:linear-gradient(180deg,transparent,var(--lava) 30%,var(--ember) 50%,var(--molten) 70%,transparent);
-  box-shadow:0 0 14px 3px rgba(255,90,31,.55);opacity:.85}
+.card{position:relative;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,var(--plate),var(--plate2));overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--a2),var(--a3),var(--a2),transparent);opacity:.9}
 .status{display:flex;gap:18px;align-items:center;padding:20px}
-.status>div{position:relative;z-index:1}
-.light{flex:none;width:64px;height:64px;border-radius:50%;position:relative;z-index:1;
-  background:radial-gradient(circle at 35% 30%,#fff 0%,var(--off) 35%,#1a1b1d 100%);box-shadow:0 0 0 2px #1d1e21}
-.light.ok{background:radial-gradient(circle at 35% 30%,#eafff3 0%,var(--ok) 38%,#0e3b22 100%);box-shadow:0 0 0 2px #1d1e21,0 0 26px rgba(61,220,132,.55)}
-.light.wait{background:radial-gradient(circle at 35% 30%,#fff6e3 0%,var(--wait) 38%,#4a2c06 100%);box-shadow:0 0 0 2px #1d1e21,0 0 26px rgba(255,179,71,.5)}
-.light.bad{background:radial-gradient(circle at 35% 30%,#ffe6e2 0%,var(--bad) 38%,#4a0b06 100%);box-shadow:0 0 0 2px #1d1e21,0 0 30px rgba(255,59,47,.7);animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 2px #1d1e21,0 0 46px rgba(255,59,47,.95)}}
+.light{flex:none;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,var(--off) 35%,#18191b 100%);box-shadow:0 0 0 3px var(--plate2),0 0 0 4px var(--line)}
+.light.ok{background:radial-gradient(circle at 35% 30%,#eafff3 0%,var(--ok) 38%,#0d3a21 100%);box-shadow:0 0 0 3px var(--plate2),0 0 0 4px var(--line),0 0 26px color-mix(in srgb,var(--ok) 55%,transparent)}
+.light.wait{background:radial-gradient(circle at 35% 30%,#fff6e3 0%,var(--wait) 38%,#4a2e06 100%);box-shadow:0 0 0 3px var(--plate2),0 0 0 4px var(--line),0 0 26px color-mix(in srgb,var(--wait) 50%,transparent)}
+.light.bad{background:radial-gradient(circle at 35% 30%,#ffe6e2 0%,var(--bad) 38%,#4a0b06 100%);box-shadow:0 0 0 3px var(--plate2),0 0 0 4px var(--line),0 0 30px color-mix(in srgb,var(--bad) 65%,transparent);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{filter:brightness(1.25)}}
 @media (prefers-reduced-motion:reduce){.light.bad{animation:none}}
-.st-title{font-size:22px;font-weight:700;margin:0;line-height:1.15}
+.st-title{font-size:22px;font-weight:500;margin:0;line-height:1.15}
 .st-sub{margin:4px 0 0;color:var(--muted);font-size:15px}
-.figure{margin-top:14px;padding:20px}
-.figure>*{position:relative;z-index:1}
-.figure .label{margin:0;font-weight:600;font-size:14px;color:var(--ember);letter-spacing:.3px}
-.big{margin:2px 0 0;font-size:clamp(42px,13vw,56px);font-weight:700;line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
-.big.up{text-shadow:0 0 22px rgba(61,220,132,.25)}.big.down{text-shadow:0 0 22px rgba(255,59,47,.3)}
+.figure{margin-top:14px;padding:20px;background:radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,var(--a2) 14%,transparent),transparent 60%),linear-gradient(160deg,var(--plate),var(--plate2))}
+.figure .label{margin:0;font-weight:600;font-size:14px;color:var(--a3)}
+.big{margin:2px 0 0;font-size:clamp(44px,13vw,58px);font-weight:600;line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big.up{color:var(--win)}.big.down{color:var(--loss)}
 .figure .sub{margin:4px 0 0;font-size:15px;color:var(--muted)}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
 .list .t{color:var(--muted);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .list .ttl{font-weight:600}
 .list .msg{grid-column:2/4;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
-.list .amt{font-family:"Chakra Petch",sans-serif;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.amt{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
 .win{color:var(--win)}.loss{color:var(--loss)}
-.tag{display:inline-block;width:9px;height:9px;margin-right:9px;vertical-align:1px;background:var(--off);transform:rotate(45deg)}
-.tag.problem{background:var(--bad);box-shadow:0 0 8px var(--bad)}.tag.entry{background:var(--ember)}.tag.close,.tag.online{background:var(--ok)}
+.tag{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px;vertical-align:1px;background:var(--off)}
+.tag.problem{background:var(--bad)}.tag.entry{background:var(--a2)}.tag.close,.tag.online{background:var(--ok)}
 .empty{color:var(--muted);padding:12px 0;margin:0}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.filters button{--cut:9px;min-height:44px;padding:0 18px;font-weight:600;font-size:15px;color:#c9ccd0;
-  background:#141518;border:0;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
-.filters button[aria-pressed=true]{background:linear-gradient(135deg,var(--lava),var(--molten) 60%,var(--ember));color:#120806}
+.chip{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--plate);color:var(--muted);font-size:16px;font-weight:500}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--on-a);border-color:transparent}
 .live{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin-top:26px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--off)}.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--off)}.dot.on{background:var(--ok)}
 .settings{margin-top:14px;padding:20px}
 .settings[hidden]{display:none}
-.settings label{display:block;font-weight:700;margin-bottom:6px}
+label{display:block;font-weight:500;font-size:18px;margin:0 0 6px}
 .settings p{margin:0 0 12px;color:var(--muted);font-size:14px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
-.settings input{flex:1 1 200px;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);background:#0a0b0c;color:var(--ink);border-radius:0}
-.btn{--cut:9px;min-height:44px;padding:0 20px;border:0;font-weight:700;color:#120806;background:linear-gradient(135deg,var(--lava),var(--molten) 60%,var(--ember));
-  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
-.btn.ghost{background:#1a1b1e;color:var(--ink)}
+.settings input{flex:1 1 200px;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn{min-height:44px;padding:0 20px;border-radius:12px;border:0;font-size:16px;font-weight:500;background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--on-a)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 20px}
+.look{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);text-align:left;font-weight:600;font-size:14px}
+.look[aria-pressed=true]{border-color:var(--a2);box-shadow:0 0 0 1px var(--a2)}
+.swatch{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid #ffffff22}
+.saved{color:var(--ok);font-size:14px;margin-top:10px}
 </style>
 </head>
 <body>
 <main>
   <div class="top">
-    <div class="brand"><img src="icon-180.png" alt=""><h1 class="metal">ORB Bot</h1></div>
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="10" fill="var(--plate)" stroke="var(--line)"/>
+        <path d="M12 10v20M27 8v22" stroke="var(--muted)" stroke-width="2"/>
+        <rect x="9" y="15" width="6" height="10" rx="1.5" fill="var(--muted)"/>
+        <rect x="24" y="11" width="6" height="13" rx="1.5" fill="var(--a2)"/>
+        <path d="M6 31 L34 31" stroke="var(--a2)" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+      </svg>
+      <h1>ORB Bot</h1>
+    </div>
     <button class="icon-btn" id="gear" aria-label="Settings" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
     </button>
   </div>
 
-  <form class="settings forged cut" id="settings" hidden>
+  <form class="settings card" id="settings" hidden>
+    <label>Look</label>
+    <div class="looks" id="looks"></div>
     <label for="topic">Alert channel</label>
-    <p>The ntfy channel name your bot sends to (the same one you subscribed to in the ntfy app). It stays on this phone only.</p>
+    <p>Already set if you opened your personal link. Only change it if your channel changes.</p>
     <div class="row">
       <input id="topic" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="orb-...">
       <button class="btn" type="submit">Save</button>
     </div>
-    <p style="margin-top:14px">Saved history: <span id="count">0</span> alerts on this phone.</p>
+    <p class="saved" id="saved" hidden>Saved. To keep it forever, tap Share, then Add to Home Screen.</p>
+    <p style="margin-top:16px">Saved history: <span id="count">0</span> alerts on this phone.</p>
     <button class="btn ghost" type="button" id="clear">Clear saved history</button>
   </form>
 
-  <section class="status forged cut slash" aria-live="polite">
+  <section class="status card" aria-live="polite">
     <div class="light" id="light"></div>
     <div><p class="st-title" id="stTitle">Starting up</p><p class="st-sub" id="stSub">Loading alerts</p></div>
   </section>
 
-  <section class="figure forged cut slash">
+  <section class="figure card">
     <p class="label">Today's P&amp;L</p>
-    <p class="big metal" id="pnl">$0.00</p>
+    <p class="big" id="pnl">$0.00</p>
     <p class="sub" id="pnlSub">No closed trades yet today</p>
   </section>
 
@@ -139,9 +141,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
 
   <h2>Alert history</h2>
   <div class="filters" id="filters">
-    <button type="button" data-f="all" aria-pressed="true">All</button>
-    <button type="button" data-f="problem" aria-pressed="false">Problems</button>
-    <button type="button" data-f="trades" aria-pressed="false">Trades</button>
+    <button type="button" class="chip" data-f="all" aria-pressed="true">All</button>
+    <button type="button" class="chip" data-f="problem" aria-pressed="false">Problems</button>
+    <button type="button" class="chip" data-f="trades" aria-pressed="false">Trades</button>
   </div>
   <ul class="list" id="history"></ul>
 
@@ -158,6 +160,15 @@ const CONFIG = {
   keepDays: 30,                // how long this phone keeps alert history (ntfy.sh itself only keeps ~12h)
   historyLimit: 100,           // max alerts shown in the history list
 };
+// Each look matches a [data-look=...] block in the <style>. "sw" is its preview swatch.
+const LOOKS = [
+  {id: "gunmetal", name: "Gunmetal & Gold", sw: "linear-gradient(135deg,#181b20 50%,#c9a24a 50%)"},
+  {id: "steel",    name: "Midnight Steel",  sw: "linear-gradient(135deg,#0f1b2e 50%,#5b8fd0 50%)"},
+  {id: "forest",   name: "Forest & Brass",  sw: "linear-gradient(135deg,#11221b 50%,#b8893a 50%)"},
+  {id: "oxblood",  name: "Oxblood",         sw: "linear-gradient(135deg,#200e12 50%,#a8283a 50%)"},
+  {id: "carbon",   name: "Carbon Blue",     sw: "linear-gradient(135deg,#11141a 50%,#2f8cff 50%)"},
+  {id: "desert",   name: "Desert Tactical", sw: "linear-gradient(135deg,#1e1c15 50%,#c2a878 50%)"},
+];
 // =====================================
 
 const $ = id => document.getElementById(id);
@@ -171,10 +182,28 @@ function isToday(ts) { const a = new Date(ts * 1000), b = new Date(); return a.g
 
 let topic = load("topic", "");
 let msgs = load("msgs", []);
+let look = load("look", "gunmetal");
 let filter = "all";
 let es = null;
 
-// What kind of alert is this? Based on the titles the bot sends (core/alerts.py callers).
+// Personal link: the channel rides in the link itself (#orb-...). The part after # never
+// leaves the phone, and the home-screen icon keeps it - so it's never asked for again,
+// even if iOS clears the app's storage.
+function readHash() {
+  const h = decodeURIComponent(location.hash.slice(1)).trim();
+  if (/^[\w-]{6,64}$/.test(h) && h !== topic) { topic = h; save("topic", topic); msgs = []; save("msgs", msgs); }
+  if (topic && location.hash.slice(1) !== topic) history.replaceState(null, "", "#" + topic);
+}
+
+function applyLook(id) {
+  const l = LOOKS.find(x => x.id === id) || LOOKS[0];
+  look = l.id; save("look", look);
+  document.documentElement.dataset.look = look;
+  const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+  document.querySelector('meta[name="theme-color"]').content = bg || "#0e1013";
+  for (const b of $("looks").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.look === look));
+}
+
 function kind(m) {
   const t = m.title || "";
   if (/closed:/i.test(t)) return "close";
@@ -208,7 +237,7 @@ function status() {
   const problem = today.find(m => kind(m) === "problem" && (!online || m.time > online.time));
   const [h, mi] = CONFIG.onlineBy.split(":").map(Number);
   const deadline = new Date(now); deadline.setHours(h, mi, 0, 0);
-  if (!topic) return ["off", "Set up your alert channel", "Tap the gear and paste your ntfy channel name"];
+  if (!topic) return ["off", "Open your personal link", "Use the link with your channel in it, then add it to your home screen"];
   if (problem) return ["bad", "Needs attention", problem.title + " - " + when(problem.time)];
   if (!CONFIG.tradingDays.includes(now.getDay())) return ["off", "Market closed today", "No trading session on weekends"];
   if (online) return ["ok", "Bot online", "Reading live prices since " + when(online.time)];
@@ -216,9 +245,9 @@ function status() {
   return ["bad", "No online ping today", "Check the PC is on, you're logged in to Windows, and TradingView is open"];
 }
 
-function row(m, showAmt) {
+function row(m) {
   const k = kind(m), p = pnlOf(m);
-  const amt = showAmt && p !== null ? `<span class="amt ${p >= 0 ? "win" : "loss"}">${esc(money(p))}</span>` : "<span></span>";
+  const amt = p !== null ? `<span class="amt ${p >= 0 ? "win" : "loss"}">${esc(money(p))}</span>` : "<span></span>";
   return `<li><span class="t">${esc(when(m.time))}</span><span class="ttl"><span class="tag ${k}"></span>${esc(m.title)}</span>${amt}` +
          (m.message ? `<span class="msg">${esc(m.message)}</span>` : "") + `</li>`;
 }
@@ -234,14 +263,14 @@ function render() {
   const total = closes.reduce((s, m) => s + (pnlOf(m) || 0), 0);
   const wins = closes.filter(m => (pnlOf(m) || 0) > 0).length;
   $("pnl").textContent = money(total);
-  $("pnl").className = "big metal" + (total > 0 ? " up" : total < 0 ? " down" : "");
+  $("pnl").className = "big" + (total > 0 ? " up" : total < 0 ? " down" : "");
   $("pnlSub").textContent = closes.length ? `${closes.length} closed trade${closes.length > 1 ? "s" : ""}, ${wins} win${wins === 1 ? "" : "s"}` : "No closed trades yet today";
 
   const trades = today.filter(m => kind(m) === "entry" || kind(m) === "close").slice().reverse();
-  $("trades").innerHTML = trades.length ? trades.map(m => row(m, true)).join("") : `<li class="empty">No trades today yet.</li>`;
+  $("trades").innerHTML = trades.length ? trades.map(row).join("") : `<li class="empty">No trades today yet.</li>`;
 
   const shown = msgs.filter(m => filter === "all" || (filter === "problem" ? kind(m) === "problem" : ["entry", "close"].includes(kind(m))));
-  $("history").innerHTML = shown.length ? shown.slice(0, CONFIG.historyLimit).map(m => row(m, true)).join("") : `<li class="empty">Nothing here yet.</li>`;
+  $("history").innerHTML = shown.length ? shown.slice(0, CONFIG.historyLimit).map(row).join("") : `<li class="empty">Nothing here yet.</li>`;
   $("count").textContent = msgs.length;
 }
 
@@ -267,16 +296,19 @@ function connect() {
 
 function start() { render(); backfill(); connect(); }
 
+$("looks").innerHTML = LOOKS.map(l =>
+  `<button type="button" class="look" data-look="${l.id}" aria-pressed="false"><span class="swatch" style="background:${l.sw}"></span>${esc(l.name)}</button>`).join("");
+$("looks").addEventListener("click", e => { const b = e.target.closest("button[data-look]"); if (b) applyLook(b.dataset.look); });
 $("gear").addEventListener("click", () => {
   const s = $("settings"); s.hidden = !s.hidden;
   $("gear").setAttribute("aria-expanded", String(!s.hidden));
-  if (!s.hidden) $("topic").focus();
 });
 $("settings").addEventListener("submit", e => {
   e.preventDefault();
   const t = $("topic").value.trim();
   if (t && t !== topic) { topic = t; save("topic", topic); msgs = []; save("msgs", msgs); }
-  $("settings").hidden = true; $("gear").setAttribute("aria-expanded", "false");
+  if (topic) history.replaceState(null, "", "#" + topic);
+  $("saved").hidden = false;
   start();
 });
 $("clear").addEventListener("click", () => { msgs = []; save("msgs", msgs); render(); });
@@ -286,10 +318,12 @@ $("filters").addEventListener("click", e => {
   for (const x of $("filters").querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
   render();
 });
-// iPhone pauses web apps in the background - catch up whenever it's reopened.
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { backfill(); connect(); } });
+window.addEventListener("hashchange", () => { readHash(); $("topic").value = topic; start(); });
 setInterval(render, 60000); // keeps the status light honest as the 8:45 deadline passes
 
+readHash();
+applyLook(look);
 $("topic").value = topic;
 if (!topic) { $("settings").hidden = false; $("gear").setAttribute("aria-expanded", "true"); }
 start();
