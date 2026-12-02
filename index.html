@@ -12,12 +12,12 @@
 <link rel="manifest" href="manifest.json">
 <title>ORB Bot</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a private trading desk pager - solid, dark, confident
    IDEA: an instrument panel: one gauge light, one number, a logbook
    PICTURE: the status light + the P&L figure
-   COLOUR and TYPE: six "looks" below, each a dark ground + one metal accent; Oswald + Barlow
+   COLOUR and TYPE: six "looks" below, each a dark ground + one metal accent; iPhone system font (SF Pro), Inter fallback
    LAYOUT: one phone column - status, P&L, today's trades, alert history
 
    ===== EASY THINGS TO CUSTOMIZE =====
@@ -32,16 +32,16 @@
 [data-look=desert]{--bg:#12110c;--plate:#1e1c15;--plate2:#17150f;--ink:#efe8d8;--muted:#a29a86;--line:#2f2c21;--a1:#7d6a45;--a2:#c2a878;--a3:#e8d8b0;--on-a:#15120a}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
-body{margin:0;color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,sans-serif;overflow-x:clip;min-height:100vh;
+body{margin:0;color:var(--ink);font:16px/1.45 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1;overflow-x:clip;min-height:100vh;
   background:radial-gradient(110% 55% at 90% -10%,color-mix(in srgb,var(--a2) 16%,transparent),transparent 62%),var(--bg);
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 main{max-width:560px;margin:0 auto;padding:16px 18px 40px}
-h1,h2,.st-title,.big,.amt,.chip,.btn,label{font-family:Oswald,Barlow,sans-serif}
+h1,.st-title,.big{font-family:-apple-system,"SF Pro Display",Inter,system-ui,sans-serif}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
 .brand{display:flex;align-items:center;gap:12px}
 .mark{width:40px;height:40px;flex:none}
-h1{font-size:32px;line-height:1.05;margin:0;font-weight:600;letter-spacing:.3px}
-h2{font-size:20px;margin:30px 0 10px;font-weight:500;color:var(--a3)}
+h1{font-size:28px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.5px}
+h2{font-size:17px;margin:30px 0 6px;font-weight:600;letter-spacing:-.2px;color:var(--ink)}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--a3);outline-offset:3px}
 .icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--plate);display:grid;place-items:center;color:var(--muted)}
@@ -56,35 +56,42 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--a3);outline-off
 .light.bad{background:radial-gradient(circle at 35% 30%,#ffe6e2 0%,var(--bad) 38%,#4a0b06 100%);box-shadow:0 0 0 3px var(--plate2),0 0 0 4px var(--line),0 0 30px color-mix(in srgb,var(--bad) 65%,transparent);animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{filter:brightness(1.25)}}
 @media (prefers-reduced-motion:reduce){.light.bad{animation:none}}
-.st-title{font-size:22px;font-weight:500;margin:0;line-height:1.15}
+.st-title{font-size:20px;font-weight:600;margin:0;line-height:1.2;letter-spacing:-.3px}
 .st-sub{margin:4px 0 0;color:var(--muted);font-size:15px}
 .figure{margin-top:14px;padding:20px;background:radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,var(--a2) 14%,transparent),transparent 60%),linear-gradient(160deg,var(--plate),var(--plate2))}
-.figure .label{margin:0;font-weight:600;font-size:14px;color:var(--a3)}
-.big{margin:2px 0 0;font-size:clamp(44px,13vw,58px);font-weight:600;line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
-.big.up{color:var(--win)}.big.down{color:var(--loss)}
-.figure .sub{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.figure .label{margin:0;font-weight:500;font-size:14px;color:var(--muted)}
+.big{margin:4px 0 0;font-size:clamp(46px,13vw,60px);font-weight:600;line-height:1;letter-spacing:-1.5px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.big .cur{font-size:.5em;font-weight:500;vertical-align:.62em;margin-right:2px;letter-spacing:0;color:var(--muted)}
+.big .sg{font-size:.72em;font-weight:400;vertical-align:.08em;margin-right:3px;color:var(--muted)}
+.big .dec{font-size:.5em;font-weight:500;letter-spacing:0;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:4px 10px;border-radius:8px;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--off) 22%,transparent);color:var(--muted)}
+.pill.up{background:color-mix(in srgb,var(--win) 16%,transparent);color:var(--win)}
+.pill.down{background:color-mix(in srgb,var(--loss) 16%,transparent);color:var(--loss)}
+.pill svg{width:10px;height:10px}
+.figure .sub{margin:8px 0 0;font-size:14px;color:var(--muted)}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
 .list .t{color:var(--muted);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.list .ttl{font-weight:600}
+.list .ttl{font-weight:600;font-size:15px;letter-spacing:-.1px}
 .list .msg{grid-column:2/4;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
-.amt{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
-.win{color:var(--win)}.loss{color:var(--loss)}
+.amt{font-weight:600;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums;padding:2px 8px;border-radius:6px}
+.amt.win{color:var(--win);background:color-mix(in srgb,var(--win) 14%,transparent)}
+.amt.loss{color:var(--loss);background:color-mix(in srgb,var(--loss) 14%,transparent)}
 .tag{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px;vertical-align:1px;background:var(--off)}
 .tag.problem{background:var(--bad)}.tag.entry{background:var(--a2)}.tag.close,.tag.online{background:var(--ok)}
 .empty{color:var(--muted);padding:12px 0;margin:0}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.chip{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--plate);color:var(--muted);font-size:16px;font-weight:500}
+.chip{min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:var(--plate);color:var(--muted);font-size:15px;font-weight:600}
 .chip[aria-pressed=true]{background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--on-a);border-color:transparent}
 .live{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin-top:26px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--off)}.dot.on{background:var(--ok)}
 .settings{margin-top:14px;padding:20px}
 .settings[hidden]{display:none}
-label{display:block;font-weight:500;font-size:18px;margin:0 0 6px}
+label{display:block;font-weight:600;font-size:16px;margin:0 0 8px}
 .settings p{margin:0 0 12px;color:var(--muted);font-size:14px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .settings input{flex:1 1 200px;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.btn{min-height:44px;padding:0 20px;border-radius:12px;border:0;font-size:16px;font-weight:500;background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--on-a)}
+.btn{min-height:44px;padding:0 20px;border-radius:12px;border:0;font-size:16px;font-weight:600;background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--on-a)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 20px}
 .look{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);text-align:left;font-weight:600;font-size:14px}
@@ -132,8 +139,8 @@ label{display:block;font-weight:500;font-size:18px;margin:0 0 6px}
 
   <section class="figure card">
     <p class="label">Today's P&amp;L</p>
-    <p class="big" id="pnl">$0.00</p>
-    <p class="sub" id="pnlSub">No closed trades yet today</p>
+    <p class="big" id="pnl"><span class="cur">$</span>0<span class="dec">.00</span></p>
+    <span class="pill" id="pnlPill">No closed trades yet</span>
   </section>
 
   <h2>Today's trades</h2>
@@ -245,10 +252,20 @@ function status() {
   return ["bad", "No online ping today", "Check the PC is on, you're logged in to Windows, and TradingView is open"];
 }
 
+// Clean display titles - the raw alert titles carry the amount, which the tag already shows.
+function label(m) {
+  const t = m.title || "";
+  let x = t.match(/ORB (\w+) closed:\s*(\w+)/i);
+  if (x) return `${x[1]} closed · ${x[2][0].toUpperCase()}${x[2].slice(1).toLowerCase()}`;
+  x = t.match(/ORB entered (BUY|SELL) (\d+) (\w+)/i);
+  if (x) return `${x[1].toUpperCase() === "BUY" ? "Bought" : "Shorted"} ${x[2]} ${x[3]}`;
+  return t.replace(/^ORB\s+/, "").replace(/^\w/, c => c.toUpperCase());
+}
+
 function row(m) {
   const k = kind(m), p = pnlOf(m);
   const amt = p !== null ? `<span class="amt ${p >= 0 ? "win" : "loss"}">${esc(money(p))}</span>` : "<span></span>";
-  return `<li><span class="t">${esc(when(m.time))}</span><span class="ttl"><span class="tag ${k}"></span>${esc(m.title)}</span>${amt}` +
+  return `<li><span class="t">${esc(when(m.time))}</span><span class="ttl"><span class="tag ${k}"></span>${esc(label(m))}</span>${amt}` +
          (m.message ? `<span class="msg">${esc(m.message)}</span>` : "") + `</li>`;
 }
 
@@ -262,9 +279,14 @@ function render() {
   const closes = today.filter(m => kind(m) === "close");
   const total = closes.reduce((s, m) => s + (pnlOf(m) || 0), 0);
   const wins = closes.filter(m => (pnlOf(m) || 0) > 0).length;
-  $("pnl").textContent = money(total);
-  $("pnl").className = "big" + (total > 0 ? " up" : total < 0 ? " down" : "");
-  $("pnlSub").textContent = closes.length ? `${closes.length} closed trade${closes.length > 1 ? "s" : ""}, ${wins} win${wins === 1 ? "" : "s"}` : "No closed trades yet today";
+  // Brokerage-style figure: sign, small raised $, whole dollars, small cents.
+  const [whole, cents] = Math.abs(total).toFixed(2).split(".");
+  $("pnl").innerHTML = (total < 0 ? '<span class="sg">&minus;</span>' : total > 0 ? '<span class="sg">+</span>' : "") +
+    `<span class="cur">$</span>${esc(Number(whole).toLocaleString())}<span class="dec">.${esc(cents)}</span>`;
+  const dir = total > 0 ? "up" : total < 0 ? "down" : "";
+  const arrow = dir ? `<svg viewBox="0 0 10 10" aria-hidden="true"><path d="${dir === "up" ? "M5 1 9 8H1z" : "M5 9 1 2h8z"}" fill="currentColor"/></svg>` : "";
+  $("pnlPill").className = "pill " + dir;
+  $("pnlPill").innerHTML = arrow + esc(closes.length ? `${wins} of ${closes.length} trade${closes.length > 1 ? "s" : ""} won` : "No closed trades yet");
 
   const trades = today.filter(m => kind(m) === "entry" || kind(m) === "close").slice().reverse();
   $("trades").innerHTML = trades.length ? trades.map(row).join("") : `<li class="empty">No trades today yet.</li>`;
