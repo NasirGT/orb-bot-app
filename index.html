@@ -177,6 +177,7 @@ label{display:block;font-weight:600;font-size:16px;margin:0 0 8px}
       <p class="big" id="pnl"></p>
       <span class="pill" id="pnlPill">No closed trades yet</span>
       <div class="acct"><span>Account value</span><b id="equity">-</b></div>
+      <div class="acct"><span>Since start</span><b id="sinceStart">-</b></div>
     </button>
     <h2>Open positions</h2>
     <ul class="list" id="positions"></ul>
@@ -375,9 +376,18 @@ function render() {
   const closes = today.filter(m => kind(m) === "close");
   const total = closes.reduce((s, m) => s + (pnlOf(m) || 0), 0);
   const wins = closes.filter(m => (pnlOf(m) || 0) > 0).length;
-  $("pnl").innerHTML = bigMoney(total);
-  $("pnlPill").className = "pill " + dir(total);
-  $("pnlPill").innerHTML = arrow(total) + esc(closes.length ? `${wins} of ${closes.length} trade${closes.length > 1 ? "s" : ""} won` : "No closed trades yet");
+  // Big number = the account's real change today, open trades included
+  // (equity vs yesterday's close, from the PC's snapshot). Falls back to
+  // closed-trade alerts when today's snapshot hasn't arrived yet.
+  const acct = snap && snap.account;
+  const live = acct && acct.day_change != null && isToday(new Date(snap.updated) / 1000);
+  const big = live ? acct.day_change : total;
+  const openPnl = live ? (snap.positions || []).reduce((s, p) => s + (p.unrealized || 0), 0) : 0;
+  $("pnl").innerHTML = bigMoney(big);
+  $("pnlPill").className = "pill " + dir(big);
+  $("pnlPill").innerHTML = arrow(big) + esc(live && (snap.positions || []).length
+    ? `Closed ${money(total)} · Open ${money(openPnl)}`
+    : closes.length ? `${wins} of ${closes.length} trade${closes.length > 1 ? "s" : ""} won` : "No closed trades yet");
   const tt = today.filter(m => ["entry", "close"].includes(kind(m))).slice().reverse();
   $("todayTrades").innerHTML = tt.length ? tt.map(alertRow).join("") : `<li class="empty">No trades today yet.</li>`;
 
@@ -392,6 +402,7 @@ function renderSnap() {
   if (!s) {
     $("upd").textContent = "Waiting for stats from the PC";
     $("equity").textContent = "-";
+    $("sinceStart").textContent = "-";
     $("positions").innerHTML = `<li class="empty">Stats arrive from the PC every 15 minutes.</li>`;
     $("stats").innerHTML = ""; $("months").innerHTML = ""; $("symbols").innerHTML = ""; $("allTrades").innerHTML = "";
     $("rangePnl").innerHTML = bigMoney(0); $("rangePill").textContent = "No data yet"; drawChart();
@@ -400,6 +411,9 @@ function renderSnap() {
   const age = Math.round((Date.now() - new Date(s.updated)) / 60000);
   $("upd").textContent = age < 1 ? "Stats updated just now" : age < 90 ? `Stats updated ${age} min ago` : `Stats updated ${new Date(s.updated).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})}`;
   $("equity").textContent = s.account && s.account.equity != null ? plain(s.account.equity) : "-";
+  const ss = s.account && s.account.since_start;
+  $("sinceStart").textContent = ss != null ? money(ss) : "-";
+  $("sinceStart").className = ss != null ? cls(ss) : "";
 
   $("positions").innerHTML = s.positions && s.positions.length ? s.positions.map(p =>
     `<li><div class="rowb"><span class="t">${esc(p.side === "long" ? "Long" : "Short")}</span><span class="ttl">${esc(Math.abs(p.qty))} ${esc(p.symbol)}</span>` +
@@ -517,7 +531,7 @@ async function backfill() {
       if (s && s.version === 1 && (!snap || s.updated > snap.updated)) { snap = s; save("snap", snap); }
     }
   } catch {}
-  renderSnap();
+  render();
 }
 function connect() {
   if (es) { es.close(); es = null; }
