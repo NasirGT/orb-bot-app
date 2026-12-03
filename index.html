@@ -173,11 +173,12 @@ label{display:block;font-weight:600;font-size:16px;margin:0 0 8px}
       <div><p class="st-title" id="stTitle">Starting up</p><p class="st-sub" id="stSub">Loading alerts</p></div>
     </div>
     <button class="figure card" id="todayCard" type="button" aria-label="Today's P&L, open today's trades">
-      <p class="label"><span>Today's P&amp;L</span><span class="chev">Trades &rsaquo;</span></p>
-      <p class="big" id="pnl"></p>
+      <p class="label"><span>Account value</span><span class="chev">Trades &rsaquo;</span></p>
+      <p class="big" id="bigEquity"></p>
       <span class="pill" id="pnlPill">No closed trades yet</span>
-      <div class="acct"><span>Account value</span><b id="equity">-</b></div>
+      <div class="acct"><span>Today</span><b id="pnl">-</b></div>
       <div class="acct"><span>Since start</span><b id="sinceStart">-</b></div>
+      <b id="equity" hidden></b>
     </button>
     <h2>Open positions</h2>
     <ul class="list" id="positions"></ul>
@@ -383,10 +384,13 @@ function render() {
   const live = acct && acct.day_change != null && isToday(new Date(snap.updated) / 1000);
   const big = live ? acct.day_change : total;
   const openPnl = live ? (snap.positions || []).reduce((s, p) => s + (p.unrealized || 0), 0) : 0;
-  $("pnl").innerHTML = bigMoney(big);
+  $("pnl").textContent = money(big);
+  $("pnl").className = cls(big);
+  $("bigEquity").innerHTML = acct && acct.equity != null ? bigMoney(acct.equity).replace(/<span class="sg">.*?<\/span>/, "") : bigMoney(0);
   $("pnlPill").className = "pill " + dir(big);
   $("pnlPill").innerHTML = arrow(big) + esc(live && (snap.positions || []).length
-    ? `Closed ${money(total)} · Open ${money(openPnl)}`
+    ? `${money(big)} today · Open ${money(openPnl)}`
+    : live ? `${money(big)} today`
     : closes.length ? `${wins} of ${closes.length} trade${closes.length > 1 ? "s" : ""} won` : "No closed trades yet");
   const tt = today.filter(m => ["entry", "close"].includes(kind(m))).slice().reverse();
   $("todayTrades").innerHTML = tt.length ? tt.map(alertRow).join("") : `<li class="empty">No trades today yet.</li>`;
