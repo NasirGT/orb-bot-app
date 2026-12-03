@@ -593,7 +593,22 @@ $("filters").addEventListener("click", e => {
   for (const x of $("filters").querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
   render();
 });
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { backfill(); connect(); } });
+// Self-update: phones keep a cached copy of this page (GitHub sends
+// max-age=600, and iOS home-screen apps hold it even longer). Fetch the live
+// page bypassing the cache; if its APP_VERSION differs, reload once.
+const APP_VERSION = "2026-12-03b";
+async function checkUpdate() {
+  try {
+    const t = await (await fetch(location.pathname + "?v=" + Date.now(), {cache: "no-store"})).text();
+    const v = (t.match(/APP_VERSION = "([^"]+)"/) || [])[1];
+    if (v && v !== APP_VERSION && sessionStorage.getItem("reloadedFor") !== v) {
+      sessionStorage.setItem("reloadedFor", v);
+      location.replace(location.pathname + "?v=" + encodeURIComponent(v) + location.hash);
+    }
+  } catch {}
+}
+checkUpdate();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { checkUpdate(); backfill(); connect(); } });
 window.addEventListener("hashchange", () => { readHash(); $("topic").value = topic; start(); });
 setInterval(render, 60000);
 
