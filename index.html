@@ -299,16 +299,22 @@ function applyLook(id) {
 // ---------- alerts (from the bot, via ntfy) ----------
 function kind(m) {
   const t = m.title || "";
-  if (/closed:/i.test(t)) return "close";
-  if (/entered/i.test(t)) return "entry";
+  if (/closed:/i.test(t) || /^\w+ (WIN|LOSS|BREAKEVEN|\w+) [+-]\$/i.test(t)) return "close";
+  if (/entered/i.test(t) || /^(Bought|Shorted) \d+ \w+/i.test(t)) return "entry";
   if (/bot online/i.test(t)) return "online";
   if ((m.priority || 3) >= 4) return "problem";
   return "info";
 }
-function pnlOf(m) { const x = (m.title || "").match(/closed:\s*\w+\s*([+-]?[\d,]+(?:\.\d+)?)/i); return x ? parseFloat(x[1].replace(/,/g, "")) : null; }
+function pnlOf(m) {
+  const t = m.title || "";
+  let x = t.match(/closed:\s*\w+\s*([+-]?[\d,]+(?:\.\d+)?)/i);
+  if (x) return parseFloat(x[1].replace(/,/g, ""));
+  x = t.match(/^\w+ \w+ ([+-])\$([\d,]+(?:\.\d+)?)/);   // new style: "SMCI WIN +$738.11"
+  return x ? parseFloat(x[1] + x[2].replace(/,/g, "")) : null;
+}
 function label(m) {
   const t = m.title || "";
-  let x = t.match(/ORB (\w+) closed:\s*(\w+)/i);
+  let x = t.match(/ORB (\w+) closed:\s*(\w+)/i) || t.match(/^(\w+) (WIN|LOSS|BREAKEVEN|\w+) [+-]\$/);
   if (x) return `${x[1]} closed · ${x[2][0].toUpperCase()}${x[2].slice(1).toLowerCase()}`;
   x = t.match(/ORB entered (BUY|SELL) (\d+) (\w+)/i);
   if (x) return `${x[1].toUpperCase() === "BUY" ? "Bought" : "Shorted"} ${x[2]} ${x[3]}`;
@@ -596,7 +602,7 @@ $("filters").addEventListener("click", e => {
 // Self-update: phones keep a cached copy of this page (GitHub sends
 // max-age=600, and iOS home-screen apps hold it even longer). Fetch the live
 // page bypassing the cache; if its APP_VERSION differs, reload once.
-const APP_VERSION = "2026-12-03b";
+const APP_VERSION = "2026-12-08a";
 async function checkUpdate() {
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), {cache: "no-store"})).text();
